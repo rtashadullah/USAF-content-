@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA YouTube Peak Poster | BD Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --yt-red: #FF0000;
+            --bg-dark: #080808;
+            --card-bg: #141414;
+            --accent-glow: rgba(255, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .peak-gradient-animate {
+            background: linear-gradient(-45deg, #ff0000, #800000, #ff4d4d, #000000);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hour-block {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .hour-block:hover {
+            transform: translateY(-5px) scale(1.02);
+            filter: brightness(1.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .status-peak { background: linear-gradient(180deg, #ff0000 0%, #b30000 100%); box-shadow: 0 0 15px rgba(255,0,0,0.3); }
+        .status-good { background: linear-gradient(180deg, #ff8c00 0%, #cc7000 100%); }
+        .status-fair { background: linear-gradient(180deg, #ffd700 0%, #ccac00 100%); color: #000; }
+        .status-low { background: #222; opacity: 0.6; }
+
+        .upload-indicator {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00f2ff;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        .glow-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(255, 0, 0, 0);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px 2px rgba(255, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Hero Background Glow -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-red-600/10 blur-[120px] rounded-full -z-10"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 glass border-b border-white/5 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-red-600/20">
+                <i class="fab fa-youtube text-2xl text-white"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight">PostPeak <span class="text-red-500">USA</span></h1>
+                <p class="text-[10px] text-gray-500 font-medium uppercase tracking-[0.2em]">Bangladesh Edition</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 sm:gap-8">
+            <div class="text-right">
+                <div class="flex items-center justify-end gap-2 text-[10px] text-gray-400 font-bold uppercase mb-1">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> My Local (BD)
+                </div>
+                <div id="bd-clock" class="text-xl font-mono font-black text-white tracking-tighter">00:00:00</div>
+            </div>
+            <div class="w-px h-10 bg-white/10 hidden sm:block"></div>
+            <div class="text-right">
+                <div class="flex items-center justify-end gap-2 text-[10px] text-gray-400 font-bold uppercase mb-1">
+                    <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Target USA
+                </div>
+                <div id="clock" class="text-xl font-mono font-black text-red-500 tracking-tighter">00:00:00</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pt-10">
+        
+        <!-- Selection Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <div class="glass p-6 rounded-3xl lg:col-span-2 flex flex-col sm:flex-row gap-6 items-center">
+                <div class="w-full">
+                    <label class="block text-[10px] font-bold text-gray-500 mb-2 uppercase tracking-widest">Select Audience Region</label>
+                    <div class="relative">
+                        <select id="timezone-select" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 pr-10 text-white appearance-none focus:outline-none focus:ring-2 focus:ring-red-600/50 transition-all font-semibold">
+                            <option value="America/New_York">Eastern Time (NY, Miami, DC)</option>
+                            <option value="America/Chicago">Central Time (Chicago, Dallas)</option>
+                            <option value="America/Denver">Mountain Time (Denver, Phoenix)</option>
+                            <option value="America/Los_Angeles">Pacific Time (LA, Seattle, SF)</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+                    </div>
+                </div>
+                <div class="w-full sm:w-auto shrink-0">
+                    <label class="block text-[10px] font-bold text-gray-500 mb-2 uppercase tracking-widest">Day Mode</label>
+                    <div class="flex p-1.5 bg-white/5 rounded-2xl border border-white/10">
+                        <button id="btn-weekday" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all bg-red-600 text-white shadow-lg shadow-red-600/20">Weekday</button>
+                        <button id="btn-weekend" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all text-gray-400 hover:text-white">Weekend</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-6 rounded-3xl flex flex-col justify-center">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-500">
+                        <i class="fas fa-upload text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">Upload Strategy</h4>
+                        <p class="text-xs text-gray-400">Post 1-2 hours before peak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+            
+            <!-- Upload Timeline (The Main Focus) -->
+            <div class="lg:col-span-8 peak-gradient-animate p-8 rounded-[40px] shadow-2xl shadow-red-900/20 relative overflow-hidden group">
+                <div class="relative z-10 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-3 py-1 bg-white/20 rounded-full text-[10px] font-black uppercase tracking-widest text-white backdrop-blur-md border border-white/20">Strategy Insight</span>
+                            <h2 class="text-3xl font-black mt-4 tracking-tight">Your Posting Roadmap</h2>
+                        </div>
+                        <div class="text-right">
+                            <span id="date-string" class="text-xs font-bold opacity-70">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-auto">
+                        <!-- Step 1: Upload -->
+                        <div class="bg-black/40 backdrop-blur-xl p-6 rounded-3xl border border-white/10">
+                            <div class="flex items-center gap-2 mb-3 text-cyan-400">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Step 1: Start Uploading</span>
+                            </div>
+                            <p id="bd-upload-time" class="text-2xl font-black text-white mb-1">--:--</p>
+                            <p class="text-[10px] text-gray-400 uppercase font-bold">Bangladesh Standard Time</p>
+                            <div class="mt-4 pt-4 border-t border-white/5 flex items-center gap-2">
+                                <span class="text-[10px] text-white/60">USA Equivalent:</span>
+                                <span id="us-upload-time" class="text-[10px] font-bold">--:--</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Peak -->
+                        <div class="bg-white/10 backdrop-blur-xl p-6 rounded-3xl border border-white/20 relative overflow-hidden">
+                            <div class="flex items-center gap-2 mb-3 text-yellow-400">
+                                <i class="fas fa-fire"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Step 2: Reach Peak</span>
+                            </div>
+                            <p id="bd-golden-time" class="text-2xl font-black text-white mb-1">--:--</p>
+                            <p class="text-[10px] text-gray-200 uppercase font-bold">Bangladesh Standard Time</p>
+                            <div class="mt-4 pt-4 border-t border-white/5 flex items-center gap-2">
+                                <span class="text-[10px] text-white/60">USA Target Peak:</span>
+                                <span id="golden-time-range" class="text-[10px] font-bold">--:--</span>
+                            </div>
+                            <i class="fab fa-youtube absolute -right-4 -bottom-4 text-7xl opacity-10"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center gap-3">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full border-2 border-red-500 bg-gray-800 flex items-center justify-center text-[10px] font-bold">1</div>
+                            <div class="w-8 h-8 rounded-full border-2 border-red-500 bg-gray-800 flex items-center justify-center text-[10px] font-bold">2</div>
+                        </div>
+                        <p id="time-until" class="text-sm font-bold text-white/90">Calculating next window...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Status Card -->
+            <div class="lg:col-span-4 glass p-8 rounded-[40px] flex flex-col items-center justify-center text-center relative overflow-hidden group">
+                <div id="status-glow" class="absolute inset-0 opacity-10 transition-all duration-700"></div>
+                
+                <h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-6">Real-Time Action</h3>
+                
+                <div id="status-icon-container" class="relative mb-6">
+                    <div id="status-ring" class="absolute inset-0 rounded-full border-4 border-gray-800 animate-[spin_4s_linear_infinite]"></div>
+                    <div id="status-icon" class="w-24 h-24 rounded-full flex items-center justify-center text-4xl bg-gray-800 transition-all duration-500">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+
+                <div id="status-verdict" class="text-2xl font-black uppercase tracking-tighter mb-2">Analyzing...</div>
+                <p id="status-desc" class="text-sm text-gray-400 leading-relaxed px-4">Gathering current audience metrics in your selected USA zone.</p>
+                
+                <button class="mt-8 px-8 py-3 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 text-xs font-bold transition-all glow-button">
+                    <i class="fas fa-sync-alt mr-2"></i> Refresh Stats
+                </button>
+            </div>
+        </div>
+
+        <!-- Heatmap Section -->
+        <div class="glass p-10 rounded-[40px] shadow-xl relative">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
+                <div>
+                    <h3 class="text-2xl font-black tracking-tight mb-2">24-Hour Engagement Heatmap</h3>
+                    <p class="text-gray-400 text-sm">Synchronized posting schedule for <span class="text-white font-bold">Bangladesh</span> content creators.</p>
+                </div>
+                <div class="flex flex-wrap gap-4 text-[10px] font-black uppercase tracking-widest">
+                    <div class="flex items-center gap-2 bg-red-600/20 px-3 py-1.5 rounded-lg border border-red-600/30">
+                        <span class="w-2 h-2 rounded-full status-peak shadow-[0_0_8px_red]"></span> Peak Reach
+                    </div>
+                    <div class="flex items-center gap-2 bg-orange-600/20 px-3 py-1.5 rounded-lg border border-orange-600/30">
+                        <span class="w-2 h-2 rounded-full status-good shadow-[0_0_8px_orange]"></span> Good
+                    </div>
+                    <div class="flex items-center gap-2 bg-yellow-600/20 px-3 py-1.5 rounded-lg border border-yellow-600/30">
+                        <span class="w-2 h-2 rounded-full status-fair shadow-[0_0_8px_yellow]"></span> Fair
+                    </div>
+                    <div class="flex items-center gap-2 bg-gray-600/20 px-3 py-1.5 rounded-lg border border-gray-600/30">
+                        <span class="w-2 h-2 rounded-full status-low opacity-100"></span> Sleep
+                    </div>
+                </div>
+            </div>
+
+            <div id="heatmap-container" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-12 gap-4">
+                <!-- JS Injected -->
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/5 grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="space-y-3">
+                    <div class="text-cyan-400 text-lg"><i class="fas fa-clock"></i></div>
+                    <h4 class="font-bold text-sm uppercase">Why upload 2 hours early?</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">YouTube needs time to process 4K quality and for the algorithm to "understand" your content's metadata before showing it to the mass audience.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="text-red-500 text-lg"><i class="fas fa-bolt"></i></div>
+                    <h4 class="font-bold text-sm uppercase">Algorithm Velocity</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Videos that get clicks within the first 60 minutes perform 400% better. Matching the USA peak time ensures that initial burst.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="text-yellow-500 text-lg"><i class="fas fa-bell"></i></div>
+                    <h4 class="font-bold text-sm uppercase">The BD Advantage</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Since BD is ~10-12 hours ahead, your 'late night' is their 'morning coffee'. Prepare your content during your day and schedule for your night.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center mt-20 text-gray-600 text-[10px] font-bold uppercase tracking-[0.3em] pb-10">
+        &copy; 2024 YouTube Growth Engine | Optimized for BD Content Creators
+    </footer>
+
+    <script>
+        const heatmapContainer = document.getElementById('heatmap-container');
+        const timezoneSelect = document.getElementById('timezone-select');
+        const btnWeekday = document.getElementById('btn-weekday');
+        const btnWeekend = document.getElementById('btn-weekend');
+        const clockEl = document.getElementById('clock');
+        const bdClockEl = document.getElementById('bd-clock');
+        const dateEl = document.getElementById('date-string');
+        const goldenRangeEl = document.getElementById('golden-time-range');
+        const bdGoldenTimeEl = document.getElementById('bd-golden-time');
+        const bdUploadTimeEl = document.getElementById('bd-upload-time');
+        const usUploadTimeEl = document.getElementById('us-upload-time');
+        const timeUntilEl = document.getElementById('time-until');
+
+        let currentType = 'weekday'; 
+
+        const patterns = {
+            weekday: [0,0,0,0,0,0,1,1,2,2,1,1,2,3,3,3,2,2,3,3,2,1,1,0],
+            weekend: [0,0,0,0,0,0,0,1,2,3,3,3,3,2,2,2,2,2,2,2,2,1,1,0]
+        };
+
+        const getStatusClass = (val) => {
+            if (val === 3) return 'status-peak';
+            if (val === 2) return 'status-good';
+            if (val === 1) return 'status-fair';
+            return 'status-low';
+        };
+
+        const getStatusLabel = (val) => {
+            if (val === 3) return 'PEAK';
+            if (val === 2) return 'GOOD';
+            if (val === 1) return 'FAIR';
+            return 'LOW';
+        };
+
+        function formatHour(h) {
+            const period = h >= 12 ? 'PM' : 'AM';
+            const hour = h % 12 || 12;
+            return `${hour} ${period}`;
+        }
+
+        function updateClock() {
+            const tz = timezoneSelect.value;
+            const now = new Date();
+            
+            clockEl.innerText = now.toLocaleTimeString('en-US', { timeZone: tz, hour12: false });
+            bdClockEl.innerText = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour12: false });
+            
+            dateEl.innerText = now.toLocaleDateString('en-US', { 
+                timeZone: tz, 
+                weekday: 'long', 
+                month: 'short', 
+                day: 'numeric'
+            });
+            
+            const usHour = parseInt(now.toLocaleTimeString('en-US', { timeZone: tz, hour12: false, hour: '2-digit' }));
+            
+            // Auto detect day mode if user hasn't toggled manually? Let's just update UI based on selected mode
+            updateRecommendation(usHour);
+        }
+
+        function renderHeatmap() {
+            heatmapContainer.innerHTML = '';
+            const data = patterns[currentType];
+            const tz = timezoneSelect.value;
+            const now = new Date();
+
+            // Calculate current offset
+            const usStr = now.toLocaleString('en-US', { timeZone: tz, hour12: false, hour: '2-digit' });
+            const bdStr = now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour12: false, hour: '2-digit' });
+            const offset = (parseInt(bdStr) - parseInt(usStr) + 24) % 24;
+
+            data.forEach((val, hour) => {
+                const bdHour = (hour + offset) % 24;
+                
+                // Peak logic for "Upload" label
+                const isUploadWindow = (data[(hour + 1) % 24] === 3 || data[(hour + 2) % 24] === 3) && val < 3;
+
+                const block = document.createElement('div');
+                block.className = `hour-block ${getStatusClass(val)} p-4 rounded-3xl flex flex-col items-center justify-center text-center min-h-[110px] cursor-default`;
+                block.innerHTML = `
+                    ${isUploadWindow ? '<div class="upload-indicator">UPLOAD NOW</div>' : ''}
+                    <span class="text-[9px] font-black opacity-60 uppercase mb-1">USA: ${formatHour(hour)}</span>
+                    <span class="text-xs font-black tracking-tight">${getStatusLabel(val)}</span>
+                    <div class="mt-3 pt-3 border-t border-white/10 w-full">
+                        <span class="text-[8px] opacity-60 font-bold uppercase block">BD Time</span>
+                        <span class="text-[10px] font-black">${formatHour(bdHour)}</span>
+                    </div>
+                `;
+                heatmapContainer.appendChild(block);
+            });
+        }
+
+        function updateRecommendation(currentHour) {
+            const data = patterns[currentType];
+            const tz = timezoneSelect.value;
+            const now = new Date();
+            
+            // Find next peak (3)
+            let nextPeakHour = -1;
+            for (let i = 0; i < 24; i++) {
+                let h = (currentHour + i) % 24;
+                if (data[h] === 3) {
+                    nextPeakHour = h;
+                    break;
+                }
+            }
+
+            if (nextPeakHour !== -1) {
+                // Find end of peak
+                let endHour = nextPeakHour;
+                while (data[(endHour + 1) % 24] === 3) {
+                    endHour = (endHour + 1) % 24;
+                    if (endHour === nextPeakHour) break;
+                }
+                const endNum = (endHour + 1) % 24;
+
+                // USA Range
+                goldenRangeEl.innerText = `${formatHour(nextPeakHour)} - ${formatHour(endNum)}`;
+                
+                // Upload Window (2 hours before peak)
+                const uploadStartUS = (nextPeakHour - 2 + 24) % 24;
+                const uploadEndUS = (nextPeakHour - 1 + 24) % 24;
+                usUploadTimeEl.innerText = `${formatHour(uploadStartUS)} - ${formatHour(uploadEndUS)}`;
+
+                // Bangladesh Conversion
+                const usHourStr = now.toLocaleString('en-US', { timeZone: tz, hour12: false, hour: '2-digit' });
+                const bdHourStr = now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour12: false, hour: '2-digit' });
+                const offset = (parseInt(bdHourStr) - parseInt(usHourStr) + 24) % 24;
+
+                const bdPeakStart = (nextPeakHour + offset) % 24;
+                const bdPeakEnd = (endNum + offset) % 24;
+                const bdUploadStart = (uploadStartUS + offset) % 24;
+                const bdUploadEnd = (uploadEndUS + offset) % 24;
+
+                bdGoldenTimeEl.innerText = `${formatHour(bdPeakStart)} - ${formatHour(bdPeakEnd)}`;
+                bdUploadTimeEl.innerText = `${formatHour(bdUploadStart)} - ${formatHour(bdUploadEnd)}`;
+
+                // Time Until
+                const diff = (nextPeakHour - currentHour + 24) % 24;
+                if (diff === 0) {
+                    timeUntilEl.innerHTML = '<span class="text-white">Active Now!</span> Target the peak duration.';
+                } else if (diff <= 2) {
+                    timeUntilEl.innerHTML = `<span class="text-cyan-400">Upload Now!</span> Peak starts in ${diff} hr${diff > 1 ? 's' : ''}.`;
+                } else {
+                    timeUntilEl.innerText = `Peak window starts in approximately ${diff} hours.`;
+                }
+            }
+
+            // Status Verdict
+            const currentLevel = data[currentHour];
+            const iconEl = document.getElementById('status-icon');
+            const verdictEl = document.getElementById('status-verdict');
+            const descEl = document.getElementById('status-desc');
+            const glowEl = document.getElementById('status-glow');
+            const ringEl = document.getElementById('status-ring');
+
+            if (currentLevel === 3) {
+                iconEl.innerHTML = '<i class="fas fa-fire"></i>';
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl bg-red-600 text-white shadow-[0_0_30px_rgba(255,0,0,0.5)]";
+                verdictEl.innerText = "POST NOW";
+                verdictEl.className = "text-2xl font-black uppercase tracking-tighter mb-2 text-red-500";
+                descEl.innerText = "USA audience is at maximum activity. High potential for instant views!";
+                glowEl.style.backgroundColor = "rgba(255, 0, 0, 0.2)";
+                ringEl.className = "absolute inset-0 rounded-full border-4 border-red-500/30 animate-[spin_2s_linear_infinite]";
+            } else if (currentLevel === 2 || (data[(currentHour+1)%24] === 3)) {
+                iconEl.innerHTML = '<i class="fas fa-upload"></i>';
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl bg-cyan-500 text-black shadow-[0_0_30px_rgba(0,242,255,0.4)]";
+                verdictEl.innerText = "START UPLOADING";
+                verdictEl.className = "text-2xl font-black uppercase tracking-tighter mb-2 text-cyan-400";
+                descEl.innerText = "The peak is approaching. Upload now so it's ready for the golden window!";
+                glowEl.style.backgroundColor = "rgba(0, 242, 255, 0.1)";
+                ringEl.className = "absolute inset-0 rounded-full border-4 border-cyan-500/30 animate-[spin_3s_linear_infinite]";
+            } else {
+                iconEl.innerHTML = '<i class="fas fa-moon"></i>';
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl bg-gray-800 text-gray-500";
+                verdictEl.innerText = "PREPARE ONLY";
+                verdictEl.className = "text-2xl font-black uppercase tracking-tighter mb-2 text-gray-500";
+                descEl.innerText = "Low activity window. Perfect time for editing and preparing your next masterpiece.";
+                glowEl.style.backgroundColor = "transparent";
+                ringEl.className = "absolute inset-0 rounded-full border-4 border-gray-800 animate-[spin_6s_linear_infinite]";
+            }
+        }
+
+        // Event Listeners
+        timezoneSelect.addEventListener('change', () => {
+            updateClock();
+            renderHeatmap();
+        });
+        
+        btnWeekday.addEventListener('click', () => {
+            currentType = 'weekday';
+            btnWeekday.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all bg-red-600 text-white shadow-lg shadow-red-600/20";
+            btnWeekend.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all text-gray-400 hover:text-white";
+            renderHeatmap();
+            updateClock();
+        });
+
+        btnWeekend.addEventListener('click', () => {
+            currentType = 'weekend';
+            btnWeekend.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all bg-red-600 text-white shadow-lg shadow-red-600/20";
+            btnWeekday.className = "px-6 py-2.5 rounded-xl font-bold text-sm transition-all text-gray-400 hover:text-white";
+            renderHeatmap();
+            updateClock();
+        });
+
+        // Initialize
+        setInterval(updateClock, 1000);
+        
+        const initialDay = new Date().getDay();
+        if (initialDay === 0 || initialDay === 6) {
+            btnWeekend.click();
+        } else {
+            btnWeekday.click();
+        }
+        
+        updateClock();
+        renderHeatmap();
+
+    </script>
+</body>
+</html>
